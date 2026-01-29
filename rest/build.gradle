@@ -1,0 +1,24 @@
+plugins {
+    id 'java'
+}
+
+group = 'net.reluxa.myfarm'
+version = '1.0.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly project(":common")
+
+    compileOnly libs.spring.boot.starter.web
+    compileOnly libs.gson
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}

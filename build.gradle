@@ -1,0 +1,89 @@
+plugins {
+    id 'maven-publish'
+    alias(libs.plugins.lombok)
+}
+
+allprojects {
+    apply plugin: 'java'
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+    apply plugin: libs.plugins.lombok.get().pluginId
+
+    group 'net.reluxa.myfarm'
+    version '1.0.0-SNAPSHOT'
+
+    compileJava {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+        options.encoding = 'UTF-8'
+    }
+
+    java {
+        withSourcesJar()
+    }
+
+    repositories {
+        mavenLocal()
+        mavenCentral()
+
+        maven {
+            url = uri('https://nexus.plantaria.net/repository/maven-snapshots')
+            credentials {
+                username = project.findProperty("reluxa-username") ?: ""
+                password = project.findProperty("reluxa-password") ?: ""
+            }
+        }
+
+        maven {
+            url = uri('https://nexus.plantaria.net/repository/maven-releases')
+            credentials {
+                username = project.findProperty("reluxa-username") ?: ""
+                password = project.findProperty("reluxa-password") ?: ""
+            }
+        }
+
+        maven {
+            url = uri('https://repo.cloudnetservice.eu/repository/releases/')
+        }
+
+        maven {
+            url = uri('https://repo.dmulloy2.net/repository/public/')
+        }
+
+        maven {
+            url = uri('https://repo.codemc.io/repository/maven-snapshots/')
+        }
+
+        maven {
+            url = uri('https://repo.papermc.io/repository/maven-public/')
+        }
+
+        maven {
+            url = uri('https://repo.maven.apache.org/maven2/')
+        }
+
+        maven {
+            url = uri('https://maven.enginehub.org/repo/')
+        }
+
+        maven {
+            url = uri('https://jitpack.io/')
+        }
+
+        // sonatype central
+        maven {
+            url = uri('https://s01.oss.sonatype.org/content/repositories/releases/')
+        }
+
+        maven {
+            url = 'https://mvn.lumine.io/repository/maven-public/'
+        }
+    }
+
+    dependencies {
+        compileOnly libs.jetbrains.annotations
+        compileOnly libs.meybee.common
+    }
+
+}
+

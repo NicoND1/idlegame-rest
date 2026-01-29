@@ -1,0 +1,90 @@
+plugins {
+    id 'java'
+    alias(libs.plugins.boot)
+}
+
+apply plugin: libs.plugins.dependencymanagement.get().pluginId
+apply plugin: libs.plugins.boot.get().pluginId
+
+group = 'net.reluxa.myfarm'
+version = parent.version
+
+dependencies {
+    implementation project(":common")
+    implementation project(":rest")
+
+    implementation libs.cloudnet.common
+
+    implementation libs.moogle.common
+    implementation libs.moogle.objects
+
+    implementation libs.meybee.common
+
+    implementation libs.netty.all
+    implementation libs.gson
+    implementation libs.hikaricp
+    implementation libs.mariadb.client
+
+    implementation libs.shedlock.spring
+    implementation libs.shedlock.provider.redis
+
+    implementation libs.spring.boot.starter.parent
+    implementation libs.spring.boot.starter.web
+    implementation libs.spring.boot.starter.data.jpa
+    implementation libs.spring.boot.starter.data.redis
+    implementation libs.spring.boot.starter.aop
+    implementation libs.spring.retry
+    implementation libs.spring.boot.autoconfigure
+    implementation libs.spring.boot.starter.validation
+    implementation libs.spring.boot.starter.actuator
+    //implementation libs.spring.boot.starter.security
+
+    //implementation platform(SpringBootPlugin.BOM_COORDINATES)
+
+    implementation libs.log4j
+
+    annotationProcessor "org.projectlombok:lombok:1.18.30"
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation libs.spring.boot.starter.test
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'com.h2database:h2'
+    implementation 'com.h2database:h2'
+    testImplementation 'com.github.codemonstur:embedded-redis:1.4.3'
+}
+
+/*dependencyManagement {
+    imports {
+        mavenBom(SpringBootPlugin.BOM_COORDINATES)
+    }
+}*/
+
+springBoot {
+    mainClass = 'net.reluxa.myfarm.rest.server.Launcher'
+    buildInfo()
+}
+
+bootJar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+jar {
+    enabled = true
+    dependsOn(":common:build")
+    dependsOn(":rest:build")
+
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+
+    duplicatesStrategy(DuplicatesStrategy.EXCLUDE)
+
+    manifest {
+        attributes('Main-Class': 'net.reluxa.myfarm.rest.server.Launcher')
+    }
+}
+
+test {
+    useJUnitPlatform()
+}

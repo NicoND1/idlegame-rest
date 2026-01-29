@@ -1,0 +1,4 @@
+rootProject.name = 'myfarm'
+include 'rest'
+include 'rest-server'
+include 'rest-client'
